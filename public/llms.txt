@@ -1,0 +1,21 @@
+# Ready or Not DB
+
+> Unofficial fan-made tactical companion & database for Ready or Not (Steam App 1144200). Not affiliated with or endorsed by VOID Interactive. Covers all 24 missions across the Base Game, Home Invasion DLC, and Dark Waters DLC, plus Commander Mode officer traits, non-lethal loadouts, and co-op optimization.
+
+## Tools and guides
+
+- [All-24-Map S-Rank & Soft Objectives Checklist](https://www.readyornotdb.com/): Interactive checklist tracking S-Rank completion and hidden soft objectives across all 18 Base Game, 3 Home Invasion DLC, and 3 Dark Waters DLC missions with local progress saving.
+- [SWAT Squad Loadout Builder & Randomizer](https://www.readyornotdb.com/loadout-builder): Interactive 5-officer SWAT squad loadout builder with S-Rank readiness scoring, synergy warnings, non-lethal presets, and a one-click challenge loadout randomizer.
+- [S-Rank Guide](https://www.readyornotdb.com/s-rank-guide): Complete S-Rank scoring rules, unauthorized use-of-force traps, arrest-vs-incapacitation point rules, and difficulty tiers for all 24 maps.
+- [Soft Objectives Master Table](https://www.readyornotdb.com/soft-objectives): Verified locations for every hidden soft objective across all 24 Ready or Not missions, including Hide and Seek shipping containers and Dark Waters deck controls.
+- [Commander Mode Officer Traits](https://www.readyornotdb.com/officer-traits): Full tier list and stacking guide for all 12 Commander Mode officer traits, highlighting S-Rank standouts Pacifier, Negotiator, Intimidator, and Armorer.
+- [DLC Missions Guide](https://www.readyornotdb.com/dlc-missions): Tactical breakdowns and S-Rank routing for Home Invasion (Dorms, Narcos, Lawmaker) and Dark Waters (Mirage at Sea, Leviathan, 3 Letter Triad).
+- [Non-Lethal Weapons & Tactical Gear](https://www.readyornotdb.com/weapons-gear): Head-to-head comparison of the Beanbag Shotgun, VPL-25 Pepperball Rifle, M32A1 Flash Launcher, Heavy Ceramic armor, Gas Masks, Door Wedges, and Optiwand.
+- [Mods, Co-op Fixes & FPS Optimization](https://www.readyornotdb.com/mods-fixes): Essential Nexus Mods, DX11 vs DX12 stutter fixes, Unreal Engine shader cache resets, and multiplayer lobby troubleshooting.
+
+## Sources and corrections
+
+- [About Ready or Not DB](https://www.readyornotdb.com/about)
+- [Report a correction](https://www.readyornotdb.com/contact)
+- [Ready or Not on Steam](https://store.steampowered.com/app/1144200/)
+- [Official Steam News Hub](https://store.steampowered.com/news/app/1144200)
