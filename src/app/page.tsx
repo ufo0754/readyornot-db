@@ -102,6 +102,17 @@ export default function HomePage() {
           >
             12 Officer Traits Tier List
           </Link>
+          <Link
+            href="/crossplay-console-updates"
+            className="inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-xs font-medium transition hover:opacity-85"
+            style={{
+              borderColor: "var(--ap-border)",
+              backgroundColor: "var(--ap-surface)",
+              color: "var(--ap-text)",
+            }}
+          >
+            Crossplay &amp; 2026 Updates
+          </Link>
         </div>
       </section>
 

@@ -73,4 +73,20 @@ export const guides = {
       ["Official Steam News Hub", "https://store.steampowered.com/news/app/1144200"],
     ],
   },
+  "/crossplay-console-updates": {
+    label: "Console crossplay & 2026 updates",
+    answer:
+      "Ready or Not supports full crossplay across PC (Steam/Epic), PS5, and Xbox Series X|S via Epic Online Services (EOS) without requiring an Epic account for basic matchmaking. PC hosts must disable all active mods so console players are not locked out by mismatch errors, while Los Sueños Stories, RoN v1.6 'The Fifth Gate' (v1.6.1), and the Warrants story announcement define the 2026 roadmap.",
+    sources: [
+      [
+        "Warrants: A Ready or Not Story (Dec 11, 2026)",
+        "https://store.steampowered.com/news/app/1144200/view/1851729137117188",
+      ],
+      [
+        "RoN v1.6 'The Fifth Gate' / v1.6.1 (Dec 3, 2026)",
+        "https://store.steampowered.com/news/app/1144200/view/1851095567574906",
+      ],
+      ["Steam Store (App 1144200)", "https://store.steampowered.com/app/1144200/"],
+    ],
+  },
 } as const;

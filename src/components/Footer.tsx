@@ -22,6 +22,9 @@ export function Footer() {
             </p>
           </div>
           <div className="flex flex-wrap gap-4">
+            <Link href="/crossplay-console-updates" className="hover:underline">
+              Crossplay &amp; Updates
+            </Link>
             <Link href="/about" className="hover:underline">
               About
             </Link>

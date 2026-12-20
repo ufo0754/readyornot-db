@@ -34,6 +34,14 @@ const WEAPON_COMPARISON = [
     risk: "Requires Anti-Flash Goggles on squadmates to prevent self-blinding.",
     verdict: "Unmatched room clearing for AI officers on Extreme and Dark Waters maps.",
   },
+  {
+    name: "TRPL Pepperball Pistol (Secondary)",
+    bestUser: "Player & SWAT AI",
+    stunSpeed: "Fast (3–4 torso hits + pepper cloud)",
+    ammo: "Compact pepperball mag",
+    risk: "Short effective range; ineffective against gas-masked suspects.",
+    verdict: "Top less-lethal sidearm from Los Sueños Stories—keeps your S-Rank safe when your primary runs dry.",
+  },
 ];
 
 const GEAR_FAQS: readonly FaqItem[] = [
@@ -100,6 +108,13 @@ export default function WeaponsGearPage() {
             </tbody>
           </table>
         </div>
+        <p className="text-xs leading-relaxed" style={{ color: "var(--ap-muted)" }}>
+          Looking for the newer <strong>Los Sueños Stories</strong> arsenal? Alongside the <strong>TRPL Pepperball Pistol</strong> and <strong>M32A1</strong> rotary launcher above, the free update also added the magazine-fed <strong>590M</strong> shotgun and <strong>MK-V .50 AE</strong> sidearm for lethal clears—see the full breakdown on our{" "}
+          <Link href="/crossplay-console-updates" className="underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
+            Console Crossplay &amp; 2026 Updates Guide
+          </Link>
+          .
+        </p>
       </section>
 
       {/* Armor & Utility Grid */}

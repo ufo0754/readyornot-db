@@ -133,6 +133,21 @@ export default function ModsFixesPage() {
           </Link>{" "}
           to prevent startup crashes.
         </p>
+        <div
+          className="space-y-1.5 rounded-xl border p-4 text-xs leading-relaxed"
+          style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}
+        >
+          <p className="font-semibold" style={{ color: "var(--ap-gold)" }}>
+            Crossplay Warning: PC Mods Lock Out PS5 &amp; Xbox Series X|S Players
+          </p>
+          <p style={{ color: "var(--ap-muted)" }}>
+            Even with Server-Side Checksum disabled, a PC host running <strong>any active mods</strong> will trigger mismatch errors that block PS5 and Xbox Series X|S teammates from joining. Remove all mods cleanly before hosting cross-platform lobbies—see our{" "}
+            <Link href="/crossplay-console-updates" className="underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
+              Console Crossplay &amp; 2026 Updates Guide
+            </Link>{" "}
+            for full EOS troubleshooting steps.
+          </p>
+        </div>
       </section>
 
       <GuideContext path="/mods-fixes" />
