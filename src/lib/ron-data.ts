@@ -1,4 +1,10 @@
-export type CampaignPack = "Base Game" | "Home Invasion" | "Dark Waters" | "Boiling Point";
+export type CampaignPack =
+  | "Base Game"
+  | "Home Invasion"
+  | "Dark Waters"
+  | "Boiling Point"
+  | "The Fifth Gate"
+  | "Los Sueños Stories";
 export type DifficultyTier = "Low" | "Medium" | "High" | "Extreme";
 
 export interface MissionEntry {
@@ -306,10 +312,10 @@ export const MISSIONS: readonly MissionEntry[] = [
     pack: "Boiling Point",
     difficulty: "Extreme",
     softObjectives: [
-      "Defuse/report all 4 Bombs rigged around the bank (follow red cables from elevator shafts: 1F, 2F, and 2 in Vault/Basement)",
+      "Defuse/report all 4 Bombs rigged around the bank (spawn locations can vary across runs — follow the red cables from the elevator shafts rather than assuming fixed floors every run)",
       "Report the Suspicious Laptop in the 2F Conference Room / Boardroom",
     ],
-    sRankTip: "Follow the red cables from the elevator shafts to locate and defuse the 1F, 2F, and dual Vault/Basement bombs early, then sweep the 2F Conference Room / Boardroom for the laptop.",
+    sRankTip: "Do not assume fixed bomb floors — follow the red cables from the elevator shafts to locate and defuse all 4 bombs early, then sweep the 2F Conference Room / Boardroom for the laptop.",
   },
   {
     id: "a-new-america",
@@ -322,6 +328,72 @@ export const MISSIONS: readonly MissionEntry[] = [
       "Locate & activate the Radio Jammer on 3F (spawns in Room 2104 Press Room, Room 2108 Council Chamber, or Room 2110 Conference Room)",
     ],
     sRankTip: "Sweep Room 2104 (Press Room), Room 2108 (Council Chamber), and Room 2110 (Conference Room) on 3F for the Radio Jammer while wedging connecting corridors.",
+  },
+  // The Fifth Gate DLC (3)
+  {
+    id: "overdrive",
+    number: 28,
+    name: "Overdrive",
+    location: "Chapter Clubhouse",
+    pack: "The Fifth Gate",
+    difficulty: "High",
+    softObjectives: [
+      "Report Illegal Weapons (random spawn: garage locker or 2F locker in the red-X room)",
+      "Report Scene / Body (random spawn: stage or garage)",
+      "Locate & Secure Chapter President",
+    ],
+    sRankTip: "Check both random spawn pairs (garage vs. 2F red-X locker for weapons, stage vs. garage for the scene) while wedging stairwells before pushing the upper floor.",
+  },
+  {
+    id: "no-reservations",
+    number: 29,
+    name: "No Reservations",
+    location: "Downtown Venue",
+    pack: "The Fifth Gate",
+    difficulty: "High",
+    softObjectives: [
+      "Report Weapons in the Basement Security Room (near the stairs, marked with a red X)",
+    ],
+    sRankTip: "Wedge kitchen and back-hallway connectors early, then clear down the stairs to report the Basement Security Room weapons cache marked with a red X.",
+  },
+  {
+    id: "exodus",
+    number: 30,
+    name: "Exodus",
+    location: "Shipping Depot",
+    pack: "The Fifth Gate",
+    difficulty: "Extreme",
+    softObjectives: [
+      "Report Shipping Manifest (random spawn: ground-level depot, 2F admin room, or 2F crates near office)",
+      "Report both Hidden Caches inside the 2F Office",
+    ],
+    sRankTip: "Use flash launchers and wedges to break long depot sightlines, verify all three Shipping Manifest spawn spots, and double-check that both Hidden Caches inside the 2F Office are reported.",
+  },
+  // Los Sueños Stories — Free Update (2)
+  {
+    id: "hunger-strike",
+    number: 31,
+    name: "Hunger Strike",
+    location: "Fast Food Restaurant",
+    pack: "Los Sueños Stories",
+    difficulty: "Medium",
+    softObjectives: [
+      "Report Suspect's Vehicle",
+      "Report Potential Evidence (check shredder and work areas)",
+    ],
+    sRankTip: "Clear the exterior parking lot to report the Suspect's Vehicle first, then use CS Gas or Pepperball rifles inside the tight kitchen and office work areas.",
+  },
+  {
+    id: "stolen-valor",
+    number: 32,
+    name: "Stolen Valor",
+    location: "Apartment Complex",
+    pack: "Los Sueños Stories",
+    difficulty: "High",
+    softObjectives: [
+      "Report Hidden Weapon Storage / Caches",
+    ],
+    sRankTip: "Mirror doors for traps in the tight stairwells, report the Hidden Weapon Storage / Caches, and use SWAT AI 'Search and Secure' at the end to catch clipped knives or dropped weapons.",
   },
 ];
 

@@ -96,12 +96,14 @@ export function MissionChecklistClient() {
     { key: "Home Invasion", label: "Home Invasion (3)" },
     { key: "Dark Waters", label: "Dark Waters (3)" },
     { key: "Boiling Point", label: "Boiling Point (3)" },
+    { key: "The Fifth Gate", label: "The Fifth Gate (3)" },
+    { key: "Los Sueños Stories", label: "Los Sueños Stories (2)" },
     { key: "soft", label: `Has Soft Objectives (${softMissionCount})` },
   ];
 
   return (
     <section
-      aria-label="Interactive 27-Mission S-Rank and Soft Objectives Checklist"
+      aria-label={`Interactive ${totalMissions}-Mission S-Rank and Soft Objectives Checklist`}
       className="space-y-5 rounded-2xl border p-4 sm:p-6"
       style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}
     >

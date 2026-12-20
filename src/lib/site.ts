@@ -4,7 +4,7 @@ export const SITE_CONFIG = {
   fullName: "Ready or Not DB — S-Rank Checklist, Soft Objectives & Loadout Builder",
   url: "https://www.readyornotdb.com",
   description:
-    "Track S-Rank progress and hidden soft objectives across 27 Base & Paid DLC Ready or Not missions (Base Game + Home Invasion, Dark Waters & Boiling Point), build non-lethal SWAT squad loadouts, and compare all 12 Commander Mode officer traits.",
+    "Track S-Rank progress and hidden soft objectives across all 32 official Ready or Not missions (18 Base Game + 4 Paid DLCs: Home Invasion, Dark Waters, Boiling Point, The Fifth Gate + 2 Free Los Sueños Stories), build non-lethal SWAT squad loadouts, and compare all 12 Commander Mode officer traits.",
   email: "hello@readyornotdb.com",
   themeKey: "ron_theme",
   clarityProjectId: process.env.NEXT_PUBLIC_CLARITY_ID ?? "",

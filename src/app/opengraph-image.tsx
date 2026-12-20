@@ -26,7 +26,7 @@ export default function Image() {
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         <div style={{ fontSize: 94, fontWeight: 700, letterSpacing: -3 }}>{SITE_CONFIG.name}</div>
         <div style={{ color: "#cbd5e1", fontSize: 38 }}>
-          27-Mission S-Rank Checklist · Soft Objectives · Loadout Builder
+          32-Mission S-Rank Checklist · Soft Objectives · Loadout Builder
         </div>
       </div>
       <div style={{ display: "flex", alignItems: "center", fontSize: 28, color: "#94a3b8" }}>

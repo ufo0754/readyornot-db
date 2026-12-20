@@ -88,7 +88,7 @@ export default function CrossplayConsoleUpdatesPage() {
           </Link>{" "}
           and{" "}
           <Link href="/" className="underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
-            27-Mission S-Rank Checklist
+            32-Mission S-Rank Checklist
           </Link>
           .
         </p>

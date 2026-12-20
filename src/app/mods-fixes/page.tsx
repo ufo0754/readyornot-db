@@ -34,7 +34,7 @@ export default function ModsFixesPage() {
         <p className="max-w-3xl text-sm leading-relaxed" style={{ color: "var(--ap-muted)" }}>
           Smooth frame pacing and clean co-op connections make a huge difference when clearing tight CQB rooms. Once your performance is dialed in, jump back to the{" "}
           <Link href="/" className="underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
-            27-Mission S-Rank Checklist
+            32-Mission S-Rank Checklist
           </Link>{" "}
           or test a co-op squad setup in our{" "}
           <Link href="/loadout-builder" className="underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
@@ -53,7 +53,7 @@ export default function ModsFixesPage() {
           {[
             {
               title: "1. Clear Shader Cache After Major Updates",
-              body: "After Home Invasion, Dark Waters, or Boiling Point updates, stale Unreal Engine shaders cause heavy stutters. Launch in Safe Mode or clear your GPU driver shader cache and let each map compile once.",
+              body: "After Home Invasion, Dark Waters, Boiling Point, or The Fifth Gate updates, stale Unreal Engine shaders cause heavy stutters. Launch in Safe Mode or clear your GPU driver shader cache and let each map compile once.",
             },
             {
               title: "2. Switch DX11 vs. DX12 Intentionally",

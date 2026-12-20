@@ -15,7 +15,7 @@ export const metadata = pageMetadata("/", {
 const HOME_FAQS: readonly FaqItem[] = [
   {
     q: "Which missions are included in this Ready or Not checklist?",
-    a: "This checklist tracks 27 Base & Paid DLC missions: 18 in the Base Game, 3 in Home Invasion (Dorms, Narcos, Lawmaker), 3 in Dark Waters (Mirage at Sea, Leviathan, 3 Letter Triad), and 3 in Boiling Point (No Good Deed, All Gods Burn, A New America).",
+    a: "This checklist tracks all 32 official missions: 18 in the Base Game, 3 in Home Invasion (Dorms, Narcos, Lawmaker), 3 in Dark Waters (Mirage at Sea, Leviathan, 3 Letter Triad), 3 in Boiling Point (No Good Deed, All Gods Burn, A New America), 3 in The Fifth Gate (Overdrive, No Reservations, Exodus), and 2 in the free Los Sueños Stories update (Hunger Strike, Stolen Valor).",
   },
   {
     q: "Does this S-Rank checklist save my progress?",
@@ -23,11 +23,11 @@ const HOME_FAQS: readonly FaqItem[] = [
   },
   {
     q: "Why did I get an A+ instead of an S-Rank with zero penalties?",
-    a: "The two most common causes are missing a hidden soft objective (18 of the 27 tracked Base & Paid DLC maps have them) or incapacitating a suspect instead of arresting them alive (5 points vs. 35 points). Also double-check that every dropped weapon was bagged.",
+    a: "The two most common causes are missing a hidden soft objective (23 of the 32 official maps have them) or incapacitating a suspect instead of arresting them alive (5 points vs. 35 points). Also double-check that every dropped weapon was bagged.",
   },
   {
     q: "Which maps have the most hidden soft objectives?",
-    a: "Hide and Seek (Port Hokan) has 4 soft objectives—including two spider-marked yellow shipping containers whose doors you must close after reporting—followed by Narcos (Home Invasion) with 3 soft objectives and All Gods Burn (Boiling Point) with 4 rigged bank bombs plus the 2F Boardroom laptop.",
+    a: "Hide and Seek (Port Hokan) has 4 soft objectives—including two spider-marked yellow shipping containers whose doors you must close after reporting—followed by Narcos (Home Invasion) and Overdrive (The Fifth Gate) with 3 soft objectives each, plus All Gods Burn (Boiling Point) with 4 rigged bank bombs and the 2F Boardroom laptop.",
   },
 ];
 
@@ -36,7 +36,7 @@ export default function HomePage() {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "@id": `${SITE_CONFIG.url}/#tool`,
-    name: "Ready or Not 27-Mission S-Rank & Soft Objectives Checklist",
+    name: "Ready or Not 32-Mission S-Rank & Soft Objectives Checklist",
     url: `${SITE_CONFIG.url}/`,
     applicationCategory: "GameApplication",
     operatingSystem: "Any",
@@ -56,13 +56,13 @@ export default function HomePage() {
       <section className="space-y-4">
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ap-gold)" }}>
           <ShieldCheck className="h-4 w-4" />
-          <span>27 Base &amp; Paid DLC Missions · Base Game + Home Invasion, Dark Waters &amp; Boiling Point</span>
+          <span>32 Official Missions · 18 Base + 4 Paid DLCs + 2 Free Los Sueños Stories</span>
         </div>
         <h1 className="text-2xl font-bold tracking-tight sm:text-4xl" style={{ color: "var(--ap-text)" }}>
           Ready or Not S-Rank Checklist &amp; Soft Objectives Tracker
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed sm:text-base" style={{ color: "var(--ap-muted)" }}>
-          Check off 27 Base &amp; Paid DLC missions (Base Game + Home Invasion, Dark Waters &amp; Boiling Point) and hidden soft objectives as you grind S-Ranks in Commander Mode or Co-op. Need a full 5-officer non-lethal squad setup or a fun challenge roll? Jump straight into our{" "}
+          Check off all 32 official missions (18 Base Game + Home Invasion, Dark Waters, Boiling Point, The Fifth Gate &amp; 2 Free Los Sueños Stories) and hidden soft objectives as you grind S-Ranks in Commander Mode or Co-op. Need a full 5-officer non-lethal squad setup or a fun challenge roll? Jump straight into our{" "}
           <Link href="/loadout-builder" className="font-medium underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
             SWAT Loadout Builder &amp; Randomizer
           </Link>
@@ -122,16 +122,16 @@ export default function HomePage() {
       {/* SSR Plain-HTML Reference Table */}
       <section className="space-y-3">
         <h2 className="text-xl font-semibold" style={{ color: "var(--ap-text)" }}>
-          27 Base &amp; Paid DLC Ready or Not Missions — Quick Reference Table
+          All 32 Official Ready or Not Missions — Quick Reference Table
         </h2>
         <p className="text-sm leading-relaxed" style={{ color: "var(--ap-muted)" }}>
-          Use this index to verify mission order, paid DLC packs, S-Rank difficulty, and soft objective counts across the Base Game plus Home Invasion, Dark Waters, and Boiling Point. For detailed room-by-room callouts, see the{" "}
+          Use this index to verify mission order, DLC packs, free Los Sueños Stories maps, S-Rank difficulty, and soft objective counts across all 32 operations. For detailed room-by-room callouts, see the{" "}
           <Link href="/soft-objectives" className="underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
             Soft Objectives Master Guide
           </Link>{" "}
           and our{" "}
           <Link href="/dlc-missions" className="underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
-            Home Invasion, Dark Waters &amp; Boiling Point DLC Guide
+            DLC &amp; Los Sueños Stories Missions Guide
           </Link>
           .
         </p>
