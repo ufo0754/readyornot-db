@@ -14,8 +14,8 @@ export const metadata = pageMetadata("/", {
 
 const HOME_FAQS: readonly FaqItem[] = [
   {
-    q: "How many missions are in Ready or Not including DLC?",
-    a: "There are 24 official missions in total: 18 in the Base Game, 3 in the Home Invasion DLC (Dorms, Narcos, Lawmaker), and 3 in the Dark Waters DLC (Mirage at Sea, Leviathan, 3 Letter Triad).",
+    q: "Which missions are included in this Ready or Not checklist?",
+    a: "This checklist tracks 27 Base & Paid DLC missions: 18 in the Base Game, 3 in Home Invasion (Dorms, Narcos, Lawmaker), 3 in Dark Waters (Mirage at Sea, Leviathan, 3 Letter Triad), and 3 in Boiling Point (No Good Deed, All Gods Burn, A New America).",
   },
   {
     q: "Does this S-Rank checklist save my progress?",
@@ -23,11 +23,11 @@ const HOME_FAQS: readonly FaqItem[] = [
   },
   {
     q: "Why did I get an A+ instead of an S-Rank with zero penalties?",
-    a: "The two most common causes are missing a hidden soft objective (15 of the 24 maps have them) or incapacitating a suspect instead of arresting them alive (5 points vs. 35 points). Also double-check that every dropped weapon was bagged.",
+    a: "The two most common causes are missing a hidden soft objective (18 of the 27 tracked Base & Paid DLC maps have them) or incapacitating a suspect instead of arresting them alive (5 points vs. 35 points). Also double-check that every dropped weapon was bagged.",
   },
   {
     q: "Which maps have the most hidden soft objectives?",
-    a: "Hide and Seek (Port Hokan) has 4 soft objectives—including two spider-marked yellow shipping containers whose doors you must close after reporting—followed by Narcos (Home Invasion DLC) with 3 soft objectives.",
+    a: "Hide and Seek (Port Hokan) has 4 soft objectives—including two spider-marked yellow shipping containers whose doors you must close after reporting—followed by Narcos (Home Invasion) with 3 soft objectives and All Gods Burn (Boiling Point) with 4 rigged bank bombs plus the 2F Boardroom laptop.",
   },
 ];
 
@@ -36,7 +36,7 @@ export default function HomePage() {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "@id": `${SITE_CONFIG.url}/#tool`,
-    name: "Ready or Not 24-Map S-Rank & Soft Objectives Checklist",
+    name: "Ready or Not 27-Mission S-Rank & Soft Objectives Checklist",
     url: `${SITE_CONFIG.url}/`,
     applicationCategory: "GameApplication",
     operatingSystem: "Any",
@@ -56,13 +56,13 @@ export default function HomePage() {
       <section className="space-y-4">
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ap-gold)" }}>
           <ShieldCheck className="h-4 w-4" />
-          <span>Base Game + Home Invasion + Dark Waters · All 24 Maps</span>
+          <span>27 Base &amp; Paid DLC Missions · Base Game + Home Invasion, Dark Waters &amp; Boiling Point</span>
         </div>
         <h1 className="text-2xl font-bold tracking-tight sm:text-4xl" style={{ color: "var(--ap-text)" }}>
           Ready or Not S-Rank Checklist &amp; Soft Objectives Tracker
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed sm:text-base" style={{ color: "var(--ap-muted)" }}>
-          Check off all 24 missions and hidden soft objectives as you grind S-Ranks in Commander Mode or Co-op. Need a full 5-officer non-lethal squad setup or a fun challenge roll? Jump straight into our{" "}
+          Check off 27 Base &amp; Paid DLC missions (Base Game + Home Invasion, Dark Waters &amp; Boiling Point) and hidden soft objectives as you grind S-Ranks in Commander Mode or Co-op. Need a full 5-officer non-lethal squad setup or a fun challenge roll? Jump straight into our{" "}
           <Link href="/loadout-builder" className="font-medium underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
             SWAT Loadout Builder &amp; Randomizer
           </Link>
@@ -122,16 +122,16 @@ export default function HomePage() {
       {/* SSR Plain-HTML Reference Table */}
       <section className="space-y-3">
         <h2 className="text-xl font-semibold" style={{ color: "var(--ap-text)" }}>
-          All 24 Ready or Not Missions — Quick Reference Table
+          27 Base &amp; Paid DLC Ready or Not Missions — Quick Reference Table
         </h2>
         <p className="text-sm leading-relaxed" style={{ color: "var(--ap-muted)" }}>
-          Use this complete index to verify mission order, DLC packs, S-Rank difficulty, and soft objective counts. For detailed room-by-room callouts, see the{" "}
+          Use this index to verify mission order, paid DLC packs, S-Rank difficulty, and soft objective counts across the Base Game plus Home Invasion, Dark Waters, and Boiling Point. For detailed room-by-room callouts, see the{" "}
           <Link href="/soft-objectives" className="underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
             Soft Objectives Master Guide
           </Link>{" "}
           and our{" "}
           <Link href="/dlc-missions" className="underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
-            Home Invasion &amp; Dark Waters DLC Guide
+            Home Invasion, Dark Waters &amp; Boiling Point DLC Guide
           </Link>
           .
         </p>

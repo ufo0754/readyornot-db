@@ -88,18 +88,20 @@ export function MissionChecklistClient() {
   const pct = Math.round((completedCount / totalMissions) * 100);
   const totalSoftObjs = MISSIONS.reduce((sum, m) => sum + m.softObjectives.length, 0);
   const softObjCompleted = softObjKeys.length;
+  const softMissionCount = MISSIONS.filter((m) => m.softObjectives.length > 0).length;
 
   const filterButtons: { key: FilterKey; label: string }[] = [
-    { key: "all", label: "All (24)" },
+    { key: "all", label: `All (${totalMissions})` },
     { key: "Base Game", label: "Base Game (18)" },
     { key: "Home Invasion", label: "Home Invasion (3)" },
     { key: "Dark Waters", label: "Dark Waters (3)" },
-    { key: "soft", label: "Has Soft Objectives (15)" },
+    { key: "Boiling Point", label: "Boiling Point (3)" },
+    { key: "soft", label: `Has Soft Objectives (${softMissionCount})` },
   ];
 
   return (
     <section
-      aria-label="Interactive 24-Map S-Rank and Soft Objectives Checklist"
+      aria-label="Interactive 27-Mission S-Rank and Soft Objectives Checklist"
       className="space-y-5 rounded-2xl border p-4 sm:p-6"
       style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}
     >
@@ -279,7 +281,7 @@ export function MissionChecklistClient() {
 
       {filtered.length === 0 && (
         <p className="py-6 text-center text-sm" style={{ color: "var(--ap-muted)" }}>
-          No missions match that filter. Clear the search box to see all 24 operations.
+          No missions match that filter. Clear the search box to see all {totalMissions} tracked operations.
         </p>
       )}
     </section>

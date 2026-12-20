@@ -5,40 +5,45 @@ import { GuideContext } from "@/components/GuideContext";
 import { GuideFaq, type FaqItem } from "@/components/GuideFaq";
 
 export const metadata = pageMetadata("/dlc-missions", {
-  title: "Ready or Not DLC Missions Guide — Home Invasion & Dark Waters S-Rank",
+  title: "Ready or Not DLC Missions Guide — Home Invasion, Dark Waters & Boiling Point",
   description:
-    "Complete tactical strategies and hidden soft objectives for Ready or Not Home Invasion (Dorms, Narcos, Lawmaker) and Dark Waters (Mirage at Sea, Leviathan, 3 Letter Triad).",
+    "Tactical strategies and hidden soft objectives for Ready or Not paid DLC expansions: Home Invasion (Dorms, Narcos, Lawmaker), Dark Waters (Mirage at Sea, Leviathan, 3 Letter Triad), and Boiling Point (No Good Deed, All Gods Burn, A New America).",
 });
 
 const DLC_FAQS: readonly FaqItem[] = [
   {
-    q: "Which DLC missions have hidden soft objectives?",
-    a: "Four of the six DLC missions have soft objectives: Dorms (1) and Narcos (3) in Home Invasion, plus Mirage at Sea (2) and Leviathan (1) in Dark Waters. Lawmaker and 3 Letter Triad have none.",
+    q: "Which paid DLC missions have hidden soft objectives?",
+    a: "Seven of the nine paid DLC missions have hidden soft objectives: Dorms (1) and Narcos (3) in Home Invasion; Mirage at Sea (2) and Leviathan (1) in Dark Waters; plus No Good Deed (1), All Gods Burn (2 soft objective groups), and A New America (1) in Boiling Point. Lawmaker and 3 Letter Triad have none.",
+  },
+  {
+    q: "Where are the Boiling Point DLC soft objectives?",
+    a: "In No Good Deed, report the Chemical Weapons Cargo inside the Funtime Arcade area. In All Gods Burn, follow the red cables from the elevator shafts to defuse/report 4 Bombs (1F, 2F, and 2 in Vault/Basement) and report the Suspicious Laptop in the 2F Conference Room / Boardroom. In A New America, locate and activate the Radio Jammer on 3F (spawns in Room 2104 Press Room, Room 2108 Council Chamber, or Room 2110 Conference Room).",
   },
   {
     q: "Where is the Leviathan soft objective on the oil rig?",
     a: "Head to the 3rd-deck control room and interact with the flashing red Rig Drill Shutdown button. Report/activate it before calling in mission completion.",
   },
   {
-    q: "Do all co-op players need to own Home Invasion or Dark Waters to play DLC maps?",
-    a: "Only the lobby host needs to own the DLC packs to launch Home Invasion or Dark Waters missions in multiplayer co-op—friends without the DLC can join the host's lobby.",
+    q: "Do all co-op players need to own the DLC packs to play DLC maps?",
+    a: "Only the lobby host needs to own Home Invasion, Dark Waters, or Boiling Point to launch those DLC missions in multiplayer co-op—friends without the DLC can join the host's lobby.",
   },
 ];
 
 export default function DlcMissionsPage() {
   const homeInvasion = MISSIONS.filter((m) => m.pack === "Home Invasion");
   const darkWaters = MISSIONS.filter((m) => m.pack === "Dark Waters");
+  const boilingPoint = MISSIONS.filter((m) => m.pack === "Boiling Point");
 
   return (
     <div className="mx-auto max-w-5xl space-y-10 px-4 py-8 sm:px-6 sm:py-10">
       <section className="space-y-3">
         <h1 className="text-2xl font-bold tracking-tight sm:text-3xl" style={{ color: "var(--ap-text)" }}>
-          Home Invasion &amp; Dark Waters DLC Missions Guide
+          Home Invasion, Dark Waters &amp; Boiling Point DLC Missions Guide
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed" style={{ color: "var(--ap-muted)" }}>
-          Both Ready or Not DLC expansions introduce distinct tactical challenges—tight storm-damaged urban neighborhoods in Home Invasion and open maritime decks in Dark Waters. Track all 6 DLC clears on our{" "}
+          Ready or Not&apos;s three paid DLC expansions span tight storm-damaged neighborhoods in Home Invasion, open maritime decks in Dark Waters, and high-stakes urban/civic flashpoints in Boiling Point. Track all 9 paid DLC clears alongside the 18 base missions on our{" "}
           <Link href="/" className="underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
-            24-Map S-Rank Checklist
+            27-Mission S-Rank Checklist
           </Link>{" "}
           or review every unlisted report prompt in the{" "}
           <Link href="/soft-objectives" className="underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
@@ -116,6 +121,69 @@ export default function DlcMissionsPage() {
         </div>
         <div className="grid gap-4 md:grid-cols-3">
           {darkWaters.map((m) => (
+            <article
+              key={m.id}
+              className="flex flex-col justify-between gap-3 rounded-2xl border p-4"
+              style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}
+            >
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-sm font-semibold" style={{ color: "var(--ap-text)" }}>
+                    #{m.number} {m.name}
+                  </h3>
+                  <span className="text-[11px] font-semibold" style={{ color: "var(--ap-gold)" }}>
+                    {m.difficulty}
+                  </span>
+                </div>
+                <p className="text-xs" style={{ color: "var(--ap-muted)" }}>
+                  Location: {m.location}
+                </p>
+                <div className="space-y-1 text-xs">
+                  <div className="font-semibold" style={{ color: "var(--ap-accent)" }}>
+                    Soft Objectives ({m.softObjectives.length})
+                  </div>
+                  {m.softObjectives.length > 0 ? (
+                    <ul className="list-disc space-y-1 pl-4" style={{ color: "var(--ap-text)" }}>
+                      {m.softObjectives.map((obj) => (
+                        <li key={obj}>{obj}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p style={{ color: "var(--ap-muted)" }}>None on this map.</p>
+                  )}
+                </div>
+              </div>
+              <p className="border-t pt-2.5 text-xs leading-relaxed" style={{ borderColor: "var(--ap-border)", color: "var(--ap-muted)" }}>
+                <strong style={{ color: "var(--ap-text)" }}>Strategy:</strong> {m.sRankTip}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Boiling Point */}
+      <section className="space-y-4">
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xl font-semibold" style={{ color: "var(--ap-text)" }}>
+              DLC 3: Boiling Point (3 Missions · 4 Soft Objective Entries)
+            </h2>
+            <a
+              href="https://store.steampowered.com/app/4224910/Ready_or_Not_Boiling_Point/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-medium underline underline-offset-2"
+              style={{ color: "var(--ap-accent)" }}
+            >
+              Boiling Point on Steam →
+            </a>
+          </div>
+          <p className="text-sm" style={{ color: "var(--ap-muted)" }}>
+            Three escalating crisis operations featuring chemical cargo containment, multi-floor bank bomb defusal, and 3F radio-jammer sweeps. All three missions include mandatory hidden soft objectives for S-Rank.
+          </p>
+        </div>
+        <div className="grid gap-4 md:grid-cols-3">
+          {boilingPoint.map((m) => (
             <article
               key={m.id}
               className="flex flex-col justify-between gap-3 rounded-2xl border p-4"

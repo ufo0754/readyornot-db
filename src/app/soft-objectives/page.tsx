@@ -5,15 +5,15 @@ import { GuideContext } from "@/components/GuideContext";
 import { GuideFaq, type FaqItem } from "@/components/GuideFaq";
 
 export const metadata = pageMetadata("/soft-objectives", {
-  title: "All Ready or Not Soft Objectives — Complete 24-Mission Location Guide",
+  title: "Ready or Not Soft Objectives — 27 Base & Paid DLC Mission Locations",
   description:
-    "Every hidden soft objective across all 24 Ready or Not missions (Base Game, Home Invasion DLC, and Dark Waters DLC) so you never miss an S-Rank.",
+    "Verified hidden soft objectives across 27 Base & Paid DLC Ready or Not missions (Base Game + Home Invasion, Dark Waters & Boiling Point) so you never miss an S-Rank.",
 });
 
 const SOFT_OBJ_FAQS: readonly FaqItem[] = [
   {
-    q: "How many Ready or Not missions have hidden soft objectives?",
-    a: "15 of the 24 missions have hidden soft objectives (11 in the Base Game, 2 in Home Invasion, and 2 in Dark Waters). The remaining 9 maps have none.",
+    q: "How many tracked Ready or Not missions have hidden soft objectives?",
+    a: "18 of the 27 Base & Paid DLC missions have hidden soft objectives (11 in the Base Game, 2 in Home Invasion, 2 in Dark Waters, and 3 in Boiling Point). The remaining 9 tracked maps have none.",
   },
   {
     q: "Do soft objectives appear on the mission briefing tablet?",
@@ -33,12 +33,12 @@ export default function SoftObjectivesPage() {
     <div className="mx-auto max-w-5xl space-y-10 px-4 py-8 sm:px-6 sm:py-10">
       <section className="space-y-3">
         <h1 className="text-2xl font-bold tracking-tight sm:text-3xl" style={{ color: "var(--ap-text)" }}>
-          Ready or Not Soft Objectives — Master 24-Mission Table
+          Ready or Not Soft Objectives — 27 Base &amp; Paid DLC Missions
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed" style={{ color: "var(--ap-muted)" }}>
-          Missing a single unlisted soft objective will cap a flawless run at A+. Use this master reference before pressing Page Up to end a mission, or check them off live on the{" "}
+          Missing a single unlisted soft objective will cap a flawless run at A+. Use this verified reference covering the Base Game plus Home Invasion, Dark Waters, and Boiling Point before pressing Page Up to end a mission, or check them off live on the{" "}
           <Link href="/" className="underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
-            Interactive 24-Map S-Rank Checklist
+            Interactive 27-Mission S-Rank Checklist
           </Link>
           . Need full scoring rules? Read our{" "}
           <Link href="/s-rank-guide" className="underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
@@ -51,7 +51,7 @@ export default function SoftObjectivesPage() {
       {/* Master Soft Objectives Table */}
       <section className="space-y-3">
         <h2 className="text-xl font-semibold" style={{ color: "var(--ap-text)" }}>
-          All 15 Missions With Hidden Soft Objectives
+          {withSoft.length} Missions With Hidden Soft Objectives
         </h2>
         <div className="overflow-x-auto rounded-2xl border" style={{ borderColor: "var(--ap-border)" }}>
           <table className="w-full min-w-[660px] border-collapse text-left text-xs">

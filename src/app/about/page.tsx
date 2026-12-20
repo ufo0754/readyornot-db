@@ -4,7 +4,7 @@ import { SITE_CONFIG } from "@/lib/site";
 
 export const metadata = pageMetadata("/about", {
   title: "About Ready or Not DB",
-  description: `About ${SITE_CONFIG.name} — unofficial fan-made tactical companion, 24-map S-Rank checklist, and loadout builder for Ready or Not.`,
+  description: `About ${SITE_CONFIG.name} — unofficial fan-made tactical companion, 27-mission S-Rank checklist, and loadout builder for Ready or Not.`,
 });
 
 export default function AboutPage() {
@@ -17,7 +17,7 @@ export default function AboutPage() {
         Unofficial fan-made tactical companion &amp; database for Ready or Not. Not affiliated with or endorsed by VOID Interactive.
       </p>
       <p className="text-sm leading-relaxed" style={{ color: "var(--ap-muted)" }}>
-        {SITE_CONFIG.name} helps Commander Mode and Co-op players track S-Rank progress and hidden soft objectives across all 24 missions (Base Game, Home Invasion DLC, and Dark Waters DLC), compare all 12 officer traits, and test 5-officer non-lethal SWAT loadouts.
+        {SITE_CONFIG.name} helps Commander Mode and Co-op players track S-Rank progress and hidden soft objectives across 27 Base &amp; Paid DLC missions (Base Game + Home Invasion, Dark Waters &amp; Boiling Point), compare all 12 officer traits, and test 5-officer non-lethal SWAT loadouts.
       </p>
       <h2 className="pt-2 text-lg font-semibold" style={{ color: "var(--ap-text)" }}>
         How We Verify Guides
@@ -25,7 +25,7 @@ export default function AboutPage() {
       <p className="text-sm leading-relaxed" style={{ color: "var(--ap-muted)" }}>
         Every mission list, soft objective location, officer trait effect, and gear comparison is cross-checked against current Steam builds (Steam App {SITE_CONFIG.steamAppId}) and official patch announcements. Start with the{" "}
         <Link href="/" className="underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
-          24-Map S-Rank Checklist
+          27-Mission S-Rank Checklist
         </Link>{" "}
         or{" "}
         <Link href="/loadout-builder" className="underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>

@@ -4,7 +4,7 @@ export const guides = {
   "/": {
     label: "S-Rank checklist",
     answer:
-      "Track S-Rank completion and hidden soft objectives across all 24 Ready or Not missions (18 Base Game, 3 Home Invasion DLC, and 3 Dark Waters DLC). Progress saves automatically in your browser.",
+      "Track S-Rank completion and hidden soft objectives across 27 Base & Paid DLC Ready or Not missions (18 Base Game, 3 Home Invasion, 3 Dark Waters, and 3 Boiling Point). Progress saves automatically in your browser.",
     sources: [
       ["Steam Store (App 1144200)", "https://store.steampowered.com/app/1144200/"],
       ["Official Steam News Hub", "https://store.steampowered.com/news/app/1144200"],
@@ -31,7 +31,7 @@ export const guides = {
   "/soft-objectives": {
     label: "Soft objectives master list",
     answer:
-      "Fifteen of Ready or Not's 24 missions hide unmarked soft objectives that award bonus points required for an S-Rank. Reporting every soft objective is mandatory before calling in mission completion.",
+      "Eighteen of the 27 tracked Base & Paid DLC Ready or Not missions hide unmarked soft objectives that award bonus points required for an S-Rank. Reporting every soft objective is mandatory before calling in mission completion.",
     sources: [
       ["Steam Store (App 1144200)", "https://store.steampowered.com/app/1144200/"],
       ["Official Steam News Hub", "https://store.steampowered.com/news/app/1144200"],
@@ -49,9 +49,13 @@ export const guides = {
   "/dlc-missions": {
     label: "DLC missions guide",
     answer:
-      "Home Invasion adds 3 urban crisis maps (Dorms, Narcos, Lawmaker) with 4 total soft objectives, while Dark Waters adds 3 maritime operations (Mirage at Sea, Leviathan, 3 Letter Triad) with 3 total soft objectives.",
+      "Home Invasion adds 3 urban crisis maps (Dorms, Narcos, Lawmaker) with 4 soft objectives, Dark Waters adds 3 maritime operations (Mirage at Sea, Leviathan, 3 Letter Triad) with 3 soft objectives, and Boiling Point adds 3 high-stakes operations (No Good Deed, All Gods Burn, A New America) with 4 soft objective entries.",
     sources: [
       ["Steam Store (App 1144200)", "https://store.steampowered.com/app/1144200/"],
+      [
+        "Ready or Not: Boiling Point DLC (Steam App 4224910)",
+        "https://store.steampowered.com/app/4224910/Ready_or_Not_Boiling_Point/",
+      ],
       ["Official Steam News Hub", "https://store.steampowered.com/news/app/1144200"],
     ],
   },
@@ -80,11 +84,11 @@ export const guides = {
     sources: [
       [
         "Warrants: A Ready or Not Story (Dec 11, 2026)",
-        "https://store.steampowered.com/news/app/1144200/view/1851729137117188",
+        "https://store.steampowered.com/news/app/1144200/view/671762173709516944",
       ],
       [
         "RoN v1.6 'The Fifth Gate' / v1.6.1 (Dec 3, 2026)",
-        "https://store.steampowered.com/news/app/1144200/view/1851095567574906",
+        "https://store.steampowered.com/news/app/1144200/view/717922801603839713",
       ],
       ["Steam Store (App 1144200)", "https://store.steampowered.com/app/1144200/"],
     ],

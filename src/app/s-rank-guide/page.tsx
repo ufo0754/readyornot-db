@@ -7,7 +7,7 @@ import { GuideFaq, type FaqItem } from "@/components/GuideFaq";
 export const metadata = pageMetadata("/s-rank-guide", {
   title: "Ready or Not S-Rank Guide — Scoring Rules, Penalties & Map Tiers",
   description:
-    "Master Ready or Not S-Rank scoring: 35-point live arrests, unauthorized use-of-force traps, evidence bagging rules, and S-Rank difficulty tiers across all 24 maps.",
+    "Master Ready or Not S-Rank scoring: 35-point live arrests, unauthorized use-of-force traps, evidence bagging rules, and S-Rank difficulty tiers across 27 Base & Paid DLC maps.",
 });
 
 const SCORING_RULES = [
@@ -15,7 +15,7 @@ const SCORING_RULES = [
   { metric: "Suspect Incapacitated / Neutralized", points: "+5 pts", note: "Loses 30 points per suspect—automatically caps you at A+." },
   { metric: "Civilian Rescued & Restrained", points: "+35 pts", note: "All civilians must be secured unharmed." },
   { metric: "Dropped Weapon / Evidence Bagged", points: "+5 pts", note: "Every dropped firearm or knife must be bagged before ending." },
-  { metric: "Hidden Soft Objective Reported", points: "+50 to +100 pts", note: "Unlisted on the tablet until found; required on 15 maps." },
+  { metric: "Hidden Soft Objective Reported", points: "+50 to +100 pts", note: "Unlisted on the tablet until found; required on 18 of 27 tracked Base & Paid DLC maps." },
   { metric: "Officer Survived (No Incapacitation)", points: "Full Bonus", note: "Any incapacitated or killed officer prevents S-Rank." },
   { metric: "Unauthorized Use of Force / Friendly Fire", points: "-50 to -150 pts", note: "Single penalty instantly blocks S-Rank." },
 ];
@@ -48,7 +48,7 @@ export default function SRankGuidePage() {
         <p className="max-w-3xl text-sm leading-relaxed" style={{ color: "var(--ap-muted)" }}>
           An S-Rank requires a flawless 100% score—every suspect arrested alive, every civilian safe, every dropped weapon bagged, and every hidden soft objective reported. Track your clears on the{" "}
           <Link href="/" className="underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
-            24-Map S-Rank Checklist
+            27-Mission S-Rank Checklist
           </Link>{" "}
           and build a compliant squad in the{" "}
           <Link href="/loadout-builder" className="underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
@@ -132,7 +132,7 @@ export default function SRankGuidePage() {
       {/* Difficulty Tiers */}
       <section className="space-y-3">
         <h2 className="text-xl font-semibold" style={{ color: "var(--ap-text)" }}>
-          All 24 Maps Ranked by S-Rank Difficulty
+          27 Base &amp; Paid DLC Maps Ranked by S-Rank Difficulty
         </h2>
         <p className="text-sm leading-relaxed" style={{ color: "var(--ap-muted)" }}>
           Tackle Low and Medium maps first to unlock{" "}

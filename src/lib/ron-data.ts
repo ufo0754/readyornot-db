@@ -1,4 +1,4 @@
-export type CampaignPack = "Base Game" | "Home Invasion" | "Dark Waters";
+export type CampaignPack = "Base Game" | "Home Invasion" | "Dark Waters" | "Boiling Point";
 export type DifficultyTier = "Low" | "Medium" | "High" | "Extreme";
 
 export interface MissionEntry {
@@ -284,6 +284,44 @@ export const MISSIONS: readonly MissionEntry[] = [
     difficulty: "Extreme",
     softObjectives: [],
     sRankTip: "Heavily armored, disciplined hostiles roam large interconnected halls—bring Armorer, Pacifier, and plenty of door wedges.",
+  },
+  // Boiling Point DLC (3)
+  {
+    id: "no-good-deed",
+    number: 25,
+    name: "No Good Deed",
+    location: "Funtime Arcade",
+    pack: "Boiling Point",
+    difficulty: "High",
+    softObjectives: [
+      "Report the Chemical Weapons Cargo inside the Funtime Arcade area",
+    ],
+    sRankTip: "Wedge side hallways before clearing the main Funtime Arcade floor so roaming suspects cannot flank from the backrooms.",
+  },
+  {
+    id: "all-gods-burn",
+    number: 26,
+    name: "All Gods Burn",
+    location: "Downtown Bank",
+    pack: "Boiling Point",
+    difficulty: "Extreme",
+    softObjectives: [
+      "Defuse/report all 4 Bombs rigged around the bank (follow red cables from elevator shafts: 1F, 2F, and 2 in Vault/Basement)",
+      "Report the Suspicious Laptop in the 2F Conference Room / Boardroom",
+    ],
+    sRankTip: "Follow the red cables from the elevator shafts to locate and defuse the 1F, 2F, and dual Vault/Basement bombs early, then sweep the 2F Conference Room / Boardroom for the laptop.",
+  },
+  {
+    id: "a-new-america",
+    number: 27,
+    name: "A New America",
+    location: "Civic Complex (3F Chambers)",
+    pack: "Boiling Point",
+    difficulty: "Extreme",
+    softObjectives: [
+      "Locate & activate the Radio Jammer on 3F (spawns in Room 2104 Press Room, Room 2108 Council Chamber, or Room 2110 Conference Room)",
+    ],
+    sRankTip: "Sweep Room 2104 (Press Room), Room 2108 (Council Chamber), and Room 2110 (Conference Room) on 3F for the Radio Jammer while wedging connecting corridors.",
   },
 ];
 

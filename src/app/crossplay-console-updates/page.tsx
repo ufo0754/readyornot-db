@@ -88,7 +88,7 @@ export default function CrossplayConsoleUpdatesPage() {
           </Link>{" "}
           and{" "}
           <Link href="/" className="underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
-            24-Map S-Rank Checklist
+            27-Mission S-Rank Checklist
           </Link>
           .
         </p>
@@ -114,7 +114,7 @@ export default function CrossplayConsoleUpdatesPage() {
               VOID Interactive officially unveiled <strong>Warrants: A Ready or Not Story</strong> on Steam, expanding the Los Sueños universe with a dedicated narrative-focused chapter built around high-risk warrant service operations.
             </p>
             <a
-              href="https://store.steampowered.com/news/app/1144200/view/1851729137117188"
+              href="https://store.steampowered.com/news/app/1144200/view/671762173709516944"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block text-xs font-medium underline underline-offset-2"
@@ -138,7 +138,7 @@ export default function CrossplayConsoleUpdatesPage() {
               The <strong>v1.6 &ldquo;The Fifth Gate&rdquo; (v1.6.1)</strong> release delivers core platform stability, gameplay refinements, and cross-platform parity updates. All PC and console players must stay on the matching v1.6.1 build for seamless EOS co-op matchmaking.
             </p>
             <a
-              href="https://store.steampowered.com/news/app/1144200/view/1851095567574906"
+              href="https://store.steampowered.com/news/app/1144200/view/717922801603839713"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block text-xs font-medium underline underline-offset-2"
