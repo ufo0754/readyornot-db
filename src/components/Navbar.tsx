@@ -55,7 +55,7 @@ export function Navbar() {
                 color: "var(--ap-muted)",
               }}
             >
-              {l.label}
+              {l.href === "/loadout-builder" ? "Loadouts" : l.label}
             </Link>
           ))}
         </nav>

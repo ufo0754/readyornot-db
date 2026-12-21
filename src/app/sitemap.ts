@@ -4,10 +4,10 @@ import { SITE_CONFIG } from "@/lib/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE_CONFIG.url.replace(/\/$/, "");
   return [
-    { url: `${base}/`, lastModified: "2026-12-20", changeFrequency: "daily", priority: 1.0 },
+    { url: `${base}/`, lastModified: "2026-12-21", changeFrequency: "daily", priority: 1.0 },
     { url: `${base}/loadout-builder`, lastModified: "2026-12-20", changeFrequency: "weekly", priority: 0.95 },
     { url: `${base}/s-rank-guide`, lastModified: "2026-12-20", changeFrequency: "weekly", priority: 0.95 },
-    { url: `${base}/soft-objectives`, lastModified: "2026-12-20", changeFrequency: "weekly", priority: 0.95 },
+    { url: `${base}/soft-objectives`, lastModified: "2026-12-21", changeFrequency: "weekly", priority: 0.95 },
     { url: `${base}/officer-traits`, lastModified: "2026-12-20", changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/dlc-missions`, lastModified: "2026-12-20", changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/weapons-gear`, lastModified: "2026-12-20", changeFrequency: "weekly", priority: 0.9 },

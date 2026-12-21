@@ -22,6 +22,7 @@ const DIFFICULTY_STYLES: Record<DifficultyTier, string> = {
 
 export function MissionChecklistClient() {
   const [filter, setFilter] = useState<FilterKey>("all");
+  const [status, setStatus] = useState("all");
   const [query, setQuery] = useState("");
   const [sRankIds, setSRankIds] = useState<string[]>([]);
   const [softObjKeys, setSoftObjKeys] = useState<string[]>([]);
@@ -60,6 +61,7 @@ export function MissionChecklistClient() {
   };
 
   const resetAll = () => {
+    if (!window.confirm("Clear all S-ranks and hidden objective progress on this device?")) return;
     setSRankIds([]);
     setSoftObjKeys([]);
     try {
@@ -72,6 +74,9 @@ export function MissionChecklistClient() {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return MISSIONS.filter((m) => {
+      if (status === "done" && !sRankIds.includes(m.id)) return false;
+      if (status === "open" && sRankIds.includes(m.id)) return false;
+      if (status === "missing" && !m.softObjectives.some((_, i) => !softObjKeys.includes(m.id + ":" + i))) return false;
       if (filter === "soft" && m.softObjectives.length === 0) return false;
       if (filter !== "all" && filter !== "soft" && m.pack !== filter) return false;
       if (!q) return true;
@@ -81,7 +86,7 @@ export function MissionChecklistClient() {
         m.softObjectives.some((s) => s.toLowerCase().includes(q))
       );
     });
-  }, [filter, query]);
+  }, [filter, query, status, sRankIds, softObjKeys]);
 
   const totalMissions = MISSIONS.length;
   const completedCount = sRankIds.length;
@@ -104,7 +109,7 @@ export function MissionChecklistClient() {
   return (
     <section
       aria-label={`Interactive ${totalMissions}-Mission S-Rank and Soft Objectives Checklist`}
-      className="space-y-5 rounded-2xl border p-4 sm:p-6"
+      className="log space-y-4 rounded-xl border p-3 sm:p-5"
       style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}
     >
       {/* Progress Header */}
@@ -112,18 +117,18 @@ export function MissionChecklistClient() {
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ap-gold)" }}>
             <ShieldCheck className="h-4 w-4" />
-            <span>Commander S-Rank Progress</span>
+            <span>My progress</span>
           </div>
           <p className="text-lg font-bold sm:text-xl" style={{ color: "var(--ap-text)" }}>
             {completedCount} / {totalMissions} Missions S-Ranked ({pct}%)
           </p>
           <p className="text-xs" style={{ color: "var(--ap-muted)" }}>
-            Hidden Soft Objectives Checked: {softObjCompleted} / {totalSoftObjs} · Saved locally in your browser
+            {softObjCompleted} / {totalSoftObjs} hidden objectives · Saved on this device
           </p>
         </div>
         <button
           type="button"
-          onClick={resetAll}
+          onClick={resetAll} disabled={!completedCount && !softObjCompleted}
           className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition hover:opacity-80"
           style={{
             borderColor: "var(--ap-border)",
@@ -132,7 +137,7 @@ export function MissionChecklistClient() {
           }}
         >
           <RotateCcw className="h-3.5 w-3.5" />
-          Reset Progress
+          Reset
         </button>
       </div>
 
@@ -147,145 +152,65 @@ export function MissionChecklistClient() {
         />
       </div>
 
-      {/* Filters & Search */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap gap-1.5">
-          {filterButtons.map((btn) => {
-            const active = filter === btn.key;
-            return (
-              <button
-                key={btn.key}
-                type="button"
-                onClick={() => setFilter(btn.key)}
-                className="rounded-lg border px-2.5 py-1.5 text-xs font-medium transition"
-                style={{
-                  borderColor: active ? "var(--ap-accent)" : "var(--ap-border)",
-                  backgroundColor: active ? "var(--ap-accent)" : "var(--ap-recessed)",
-                  color: active ? "#ffffff" : "var(--ap-text)",
-                }}
-              >
-                {btn.label}
-              </button>
-            );
-          })}
-        </div>
-
-        <label className="relative block w-full sm:w-60">
-          <span className="sr-only">Filter missions</span>
-          <Search
-            className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2"
-            style={{ color: "var(--ap-muted)" }}
-          />
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search map or objective..."
-            className="w-full rounded-lg border py-1.5 pl-8 pr-3 text-xs outline-none focus:ring-2"
-            style={{
-              backgroundColor: "var(--ap-recessed)",
-              borderColor: "var(--ap-border)",
-              color: "var(--ap-text)",
-            }}
-          />
+      <div className="mission-tools">
+        <label className="mission-search">
+          <Search size={17} aria-hidden="true" />
+          <input type="search" aria-label="Search missions, locations or objectives"
+            placeholder="Search mission or objective" value={query} onChange={e => setQuery(e.target.value)} />
         </label>
+        <select aria-label="Campaign or objective filter" value={filter} onChange={e => setFilter(e.target.value as FilterKey)}>
+          {filterButtons.map(btn => <option key={btn.key} value={btn.key}>{btn.key === "all" ? "All missions" : btn.label}</option>)}
+        </select>
+        <select aria-label="Progress filter" value={status} onChange={e => setStatus(e.target.value)}>
+          <option value="all">All progress</option>
+          <option value="open">Needs S-rank</option>
+          <option value="done">S-ranked</option>
+          <option value="missing">Missing objectives</option>
+        </select>
       </div>
-
-      {/* Mission Cards */}
-      <div className="grid gap-3 md:grid-cols-2">
-        {filtered.map((m) => {
-          const isDone = sRankIds.includes(m.id);
+      <div className="flex items-center justify-between text-xs" style={{ color: "var(--ap-muted)" }}>
+        <span aria-live="polite">{filtered.length} of {totalMissions} missions</span>
+        <button className="clear-filters" onClick={() => { setFilter("all"); setQuery(""); setStatus("all"); }}
+          disabled={!query && filter === "all" && status === "all"}>Clear filters</button>
+      </div>
+      <div className="mission-list">
+        {filtered.map(m => {
+          const done = sRankIds.includes(m.id);
+          const count = m.softObjectives.filter((_, i) => softObjKeys.includes(m.id + ":" + i)).length;
           return (
-            <div
-              key={m.id}
-              className="flex flex-col justify-between gap-3 rounded-xl border p-4 transition"
-              style={{
-                backgroundColor: "var(--ap-recessed)",
-                borderColor: isDone ? "var(--ap-accent)" : "var(--ap-border)",
-              }}
-            >
-              <div className="space-y-2.5">
-                <div className="flex items-start justify-between gap-2">
-                  <button
-                    type="button"
-                    onClick={() => toggleMission(m.id)}
-                    className="flex items-start gap-2.5 text-left"
-                  >
-                    {isDone ? (
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" style={{ color: "var(--ap-accent)" }} />
-                    ) : (
-                      <Circle className="mt-0.5 h-5 w-5 shrink-0" style={{ color: "var(--ap-muted)" }} />
-                    )}
-                    <div>
-                      <div className="text-sm font-semibold leading-snug" style={{ color: "var(--ap-text)" }}>
-                        #{m.number} {m.name}
-                      </div>
-                      <div className="text-xs" style={{ color: "var(--ap-muted)" }}>
-                        {m.location} · {m.pack}
-                      </div>
-                    </div>
-                  </button>
-                  <span
-                    className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase ${DIFFICULTY_STYLES[m.difficulty]}`}
-                  >
-                    {m.difficulty}
+            <article key={m.id} className="mission-row">
+              <button className="rank-check" aria-label={`S-rank: ${m.name}`} aria-pressed={done}
+                onClick={() => toggleMission(m.id)} title="Toggle S-rank">
+                {done ? <CheckCircle2 /> : <Circle />}
+              </button>
+              <details>
+                <summary>
+                  <span className="mission-id">{String(m.number).padStart(2, "0")}</span>
+                  <span className="mission-title">{m.name}<small>{m.location} · {m.pack}</small></span>
+                  <span className={`difficulty ${DIFFICULTY_STYLES[m.difficulty]}`}>{m.difficulty}</span>
+                  <span className="objective-total" aria-label={`${count} of ${m.softObjectives.length} hidden objectives`}>
+                    <Target size={15} />{m.softObjectives.length ? `${count}/${m.softObjectives.length}` : "—"}
                   </span>
+                </summary>
+                <div className="mission-notes">
+                  <strong>{m.difficulty} · {m.softObjectives.length ? "Hidden objectives" : "No hidden objectives"}</strong>
+                  {m.softObjectives.map((obj, i) => {
+                    const key = m.id + ":" + i;
+                    return (
+                      <label key={key}>
+                        <input type="checkbox" checked={softObjKeys.includes(key)} onChange={() => toggleSoftObj(key)} />
+                        <span>{obj}</span>
+                      </label>
+                    );
+                  })}
+                  <p><strong>S-Rank tip</strong> · {m.sRankTip}</p>
                 </div>
-
-                {/* Soft Objectives */}
-                {m.softObjectives.length > 0 ? (
-                  <div className="space-y-1.5 rounded-lg border p-2.5" style={{ borderColor: "var(--ap-border)" }}>
-                    <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--ap-gold)" }}>
-                      <Target className="h-3.5 w-3.5" />
-                      <span>
-                        {m.softObjectives.length} Hidden Soft Objective{m.softObjectives.length > 1 ? "s" : ""}
-                      </span>
-                    </div>
-                    <ul className="space-y-1">
-                      {m.softObjectives.map((obj, idx) => {
-                        const objKey = `${m.id}:${idx}`;
-                        const checked = softObjKeys.includes(objKey);
-                        return (
-                          <li key={objKey}>
-                            <label className="flex cursor-pointer items-start gap-2 text-xs leading-relaxed">
-                              <input
-                                type="checkbox"
-                                checked={checked}
-                                onChange={() => toggleSoftObj(objKey)}
-                                className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-blue-600"
-                              />
-                              <span
-                                className={checked ? "line-through opacity-60" : ""}
-                                style={{ color: "var(--ap-text)" }}
-                              >
-                                {obj}
-                              </span>
-                            </label>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-                ) : (
-                  <p className="text-xs italic" style={{ color: "var(--ap-muted)" }}>
-                    No hidden soft objectives on this map.
-                  </p>
-                )}
-              </div>
-
-              <p className="border-t pt-2 text-xs leading-relaxed" style={{ borderColor: "var(--ap-border)", color: "var(--ap-muted)" }}>
-                <strong style={{ color: "var(--ap-text)" }}>S-Rank Tip:</strong> {m.sRankTip}
-              </p>
-            </div>
+              </details>
+            </article>
           );
         })}
       </div>
-
-      {filtered.length === 0 && (
-        <p className="py-6 text-center text-sm" style={{ color: "var(--ap-muted)" }}>
-          No missions match that filter. Clear the search box to see all {totalMissions} tracked operations.
-        </p>
-      )}
+      {!filtered.length && <p className="py-5 text-center text-sm">No matches. Clear filters to see all missions.</p>}
     </section>
   );
 }

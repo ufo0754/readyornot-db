@@ -53,7 +53,7 @@ export default function SoftObjectivesPage() {
         <h2 className="text-xl font-semibold" style={{ color: "var(--ap-text)" }}>
           {withSoft.length} Missions With Hidden Soft Objectives
         </h2>
-        <div className="overflow-x-auto rounded-2xl border" style={{ borderColor: "var(--ap-border)" }}>
+        <div className="objective-table overflow-x-auto rounded-2xl border" style={{ borderColor: "var(--ap-border)" }}>
           <table className="w-full min-w-[660px] border-collapse text-left text-xs">
             <thead>
               <tr style={{ backgroundColor: "var(--ap-surface)", color: "var(--ap-muted)" }}>

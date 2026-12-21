@@ -44,7 +44,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-10 px-4 py-8 sm:px-6 sm:py-10">
+    <div className="mx-auto ops max-w-5xl space-y-5 px-4 py-5 sm:px-6 sm:py-7">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -53,22 +53,14 @@ export default function HomePage() {
       />
 
       {/* Hero */}
-      <section className="space-y-4">
+      <section className="ops-title">
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ap-gold)" }}>
           <ShieldCheck className="h-4 w-4" />
-          <span>32 Official Missions · 18 Base + 4 Paid DLCs + 2 Free Los Sueños Stories</span>
+          <span>Mission log · 32 operations</span>
         </div>
         <h1 className="text-2xl font-bold tracking-tight sm:text-4xl" style={{ color: "var(--ap-text)" }}>
           Ready or Not S-Rank Checklist &amp; Soft Objectives Tracker
         </h1>
-        <p className="max-w-3xl text-sm leading-relaxed sm:text-base" style={{ color: "var(--ap-muted)" }}>
-          Check off all 32 official missions (18 Base Game + Home Invasion, Dark Waters, Boiling Point, The Fifth Gate &amp; 2 Free Los Sueños Stories) and hidden soft objectives as you grind S-Ranks in Commander Mode or Co-op. Need a full 5-officer non-lethal squad setup or a fun challenge roll? Jump straight into our{" "}
-          <Link href="/loadout-builder" className="font-medium underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
-            SWAT Loadout Builder &amp; Randomizer
-          </Link>
-          .
-        </p>
-
         {/* Quick Action Strip */}
         <div className="flex flex-wrap gap-2.5 pt-1">
           <Link
@@ -77,7 +69,7 @@ export default function HomePage() {
             style={{ backgroundColor: "var(--ap-accent)" }}
           >
             <Sliders className="h-4 w-4" />
-            Open Loadout Builder &amp; Randomizer
+            Loadout Builder
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
           <Link
@@ -89,7 +81,7 @@ export default function HomePage() {
               color: "var(--ap-text)",
             }}
           >
-            S-Rank Scoring Rules
+            Scoring rules
           </Link>
           <Link
             href="/officer-traits"
@@ -100,7 +92,7 @@ export default function HomePage() {
               color: "var(--ap-text)",
             }}
           >
-            12 Officer Traits Tier List
+            Officer traits
           </Link>
           <Link
             href="/crossplay-console-updates"
@@ -111,7 +103,7 @@ export default function HomePage() {
               color: "var(--ap-text)",
             }}
           >
-            Crossplay &amp; 2026 Updates
+            Crossplay
           </Link>
         </div>
       </section>
@@ -120,7 +112,16 @@ export default function HomePage() {
       <MissionChecklistClient />
 
       {/* SSR Plain-HTML Reference Table */}
-      <section className="space-y-3">
+      <details className="ops-table space-y-3">
+        <summary>Full mission reference</summary>
+        <p className="max-w-3xl text-sm leading-relaxed sm:text-base" style={{ color: "var(--ap-muted)" }}>
+          Check off all 32 official missions (18 Base Game + Home Invasion, Dark Waters, Boiling Point, The Fifth Gate &amp; 2 Free Los Sueños Stories) and hidden soft objectives as you grind S-Ranks in Commander Mode or Co-op. Need a full 5-officer non-lethal squad setup or a fun challenge roll? Jump straight into our{" "}
+          <Link href="/loadout-builder" className="font-medium underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
+            SWAT Loadout Builder &amp; Randomizer
+          </Link>
+          .
+        </p>
+
         <h2 className="text-xl font-semibold" style={{ color: "var(--ap-text)" }}>
           All 32 Official Ready or Not Missions — Quick Reference Table
         </h2>
@@ -163,7 +164,7 @@ export default function HomePage() {
             </tbody>
           </table>
         </div>
-      </section>
+      </details>
 
       <GuideContext path="/" />
       <GuideFaq items={HOME_FAQS} />

@@ -54,3 +54,82 @@ body {
 ::selection {
   background-color: rgba(59, 130, 246, 0.28);
 }
+
+:root { --log-blue:#88beff; --ap-muted:#a9b9ce; --ap-border:#93b2db36; --ap-surface:#111c2c; }
+:root[data-theme=light] { --log-blue:#194f9b }
+button:not(:disabled), summary, select { cursor:pointer }
+button:disabled {opacity:.5}
+:focus-visible {outline:2px solid var(--log-blue);outline-offset:3px}
+.ops-title {position:relative; padding:6px 0 0}
+.ops-title h1 {margin:10px 0 14px;max-width:780px;font-size:clamp(25px,3.5vw,38px);line-height:1.1}
+.ops-title > div:first-child{letter-spacing:.14em}
+.ops-title a:first-child {background:#205bc5!important}
+.ops-title a {border-radius:7px;min-height:38px}
+.log {background:linear-gradient(120deg,#4786dd12,transparent 42%),var(--ap-surface)}
+.log > div:first-child button, .clear-filters {min-height:36px}
+.log > div:nth-child(2){height:5px}
+.log > div:nth-child(2)>div {background:var(--ap-accent)!important}
+.mission-tools {display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:4px}
+.mission-tools select,.mission-search {display:flex;align-items:center;gap:8px;min-width:0;padding:0 10px;height:44px;font-size:14px;border-radius:7px;background:var(--ap-recessed);border:1px solid var(--ap-border)}
+.mission-search input{min-width:0;width:100%;height:100%;font-size:16px}
+.mission-search svg,.mission-id,.mission-title small{color:var(--ap-muted)}
+.log > div:nth-child(4){margin-bottom:6px}
+.clear-filters {color:var(--log-blue)}
+.mission-list {display:grid;gap:6px}
+.mission-row {display:flex;align-items:flex-start;background:var(--ap-recessed);border:1px solid var(--ap-border);border-radius:8px}
+.mission-row:has(details[open]) {border-color:var(--ap-accent)}
+.rank-check {width:48px;height:66px;display:grid;place-items:center;color:var(--ap-muted)}
+.rank-check[aria-pressed=true] {color:var(--log-blue)}
+.rank-check svg {width:21px}
+.mission-row details {flex:1;min-width:0}
+.mission-row summary {min-height:66px;display:flex;align-items:center;gap:16px;padding:9px 16px 9px 0;list-style:none}
+.mission-row summary::-webkit-details-marker{display:none}
+.mission-row summary::after {content:"";width:8px;height:8px;border:solid var(--ap-muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 3px 4px}
+.mission-row details[open] summary::after {transform:rotate(225deg)}
+.mission-id,.objective-total {font:13px var(--font-geist-mono),monospace}
+.mission-title {flex:1;font-size:15px;font-weight:650;line-height:1.3}
+.mission-title small {display:block;font-size:12px;font-weight:400;margin-top:4px}
+.difficulty {font:600 11px var(--font-geist-mono),monospace;text-transform:uppercase;letter-spacing:.04em;padding:3px 8px;border:1px solid;border-radius:4px}
+.objective-total {width:56px;display:flex;align-items:center;gap:6px;color:var(--log-blue)}
+.mission-notes {border-top:1px solid var(--ap-border);padding:14px 14px 16px 0;font-size:14px;line-height:1.55}
+.mission-notes label {display:flex;gap:10px;padding:10px 0;cursor:pointer}
+.mission-notes input {width:18px;height:18px;flex-shrink:0;accent-color:var(--ap-accent);margin-top:2px}
+.mission-notes input:checked + span {text-decoration:line-through;color:var(--ap-muted)}
+.mission-notes p{color:var(--ap-muted);margin-top:8px}
+.mission-notes strong {color:var(--log-blue)}
+.ops-table summary {font-weight:600;padding:14px;border:1px solid var(--ap-border);border-radius:8px}
+@media(max-width:720px) {
+  header nav[aria-label="Mobile quick links"] {display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+  header nav[aria-label="Mobile quick links"] a {display:flex;align-items:center;justify-content:center;min-height:32px;text-align:center;font-size:12px;padding:3px 1px}
+  .ops-title > div:last-child {gap:6px}
+  .ops-title > div:last-child a {padding:6px 10px}
+  .ops-title > div:last-child a:nth-child(n+3){display:none}
+  .ops-title a svg:last-child {display:none}
+  .ops-title h1 {margin:7px 0;font-size:24px}
+  .log > div:first-child {display:grid;grid-template-columns:1fr auto;gap:4px}
+  .log > div:first-child button {padding:5px 7px}
+  .log > div:first-child p {font-size:12px}
+  .log > div:first-child p:first-of-type {font-size:16px}
+  .mission-tools {grid-template-columns:1fr 1fr;gap:6px}
+  .mission-tools select{font-size:13px;padding:0 4px}
+  .mission-search {grid-column:1/-1}
+  .rank-check {width:38px}
+  .difficulty,.mission-id {display:none}
+  .mission-row summary {gap:5px;padding-right:8px}
+  .mission-title {font-size:14px}
+  .objective-total {font-size:12px;width:46px;gap:4px}
+  .mission-notes {margin-left:-26px}
+  .objective-table, .ops-table .overflow-x-auto {border:none;overflow:visible}
+  :is(.objective-table,.ops-table) table {display:block;min-width:0;width:100%;font-size:14px}
+  :is(.objective-table,.ops-table) thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  :is(.objective-table,.ops-table) tbody {display:grid;gap:12px}
+  :is(.objective-table,.ops-table) tr {display:grid;padding:12px;border:1px solid var(--ap-border);border-radius:10px;background:var(--ap-surface)}
+  :is(.objective-table,.ops-table) td {display:block;padding:3px 0}
+  .objective-table td:nth-child(3)::before {content:"Hidden objectives · "}
+  .ops-table td:first-child::before {content:"Mission #"}
+  .ops-table td:last-child::before {content:"Hidden objectives · "}
+}
+
+:root[data-theme=light] .difficulty {color:#334155}
+:root[data-theme=light] .objective-table td:nth-child(3),:root[data-theme=light] .log > div:first-child > div > div {color:#945104!important}
+.log button:disabled {cursor:default}
