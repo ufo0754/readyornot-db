@@ -1,4 +1,4 @@
-export const reviewedOn = "2026-12-20";
+export const reviewedOn = "2026-12-21";
 
 export const guides = {
   "/": {
@@ -22,7 +22,7 @@ export const guides = {
   "/s-rank-guide": {
     label: "S-Rank scoring guide",
     answer:
-      "Earning an S-Rank in Ready or Not requires 100% of maximum points: arrest every suspect alive (35 pts each instead of 5 pts for incapacitated), rescue all civilians, bag every dropped weapon, report all hidden soft objectives, and finish with zero officer casualties or penalties.",
+      "Earning an S-Rank in Ready or Not requires 100% of maximum points: arrest every suspect alive (35 pts each instead of 5 pts for incapacitated), rescue all civilians, bag every dropped weapon, report all hidden soft objectives, and finish with zero officer casualties or penalties. S-Rank clears also unlock exclusive tattoos, watches, and ending cosmetics, while Ironman Mode rewards permadeath survival with the Fallen Officers Watch and Ruined Watch.",
     sources: [
       ["Steam Store (App 1144200)", "https://store.steampowered.com/app/1144200/"],
       ["Official Steam News Hub", "https://store.steampowered.com/news/app/1144200"],

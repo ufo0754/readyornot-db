@@ -33,6 +33,14 @@ const SRANK_FAQS: readonly FaqItem[] = [
     q: "How do I find the last dropped weapon on a huge map?",
     a: "Enable 'Highlight Weapons' in Accessibility settings so dropped firearms glow subtly on the floor, and use the 'Search and Secure' command once Bring Order to Chaos is complete so SWAT AI automatically sweeps and bags missed evidence.",
   },
+  {
+    q: "What do you unlock for S-Rank in Ready or Not?",
+    a: "Clearing missions with an S-Rank unlocks exclusive cosmetics including tattoos (such as Duality, Carrier, and Fan Service), watches and bracelets (like the Flair Nite Watch for the A New America S-Rank good ending), alternative/secret ending rewards (such as the Devil tattoo and broken handcuffs), and category completion achievements.",
+  },
+  {
+    q: "How do you beat Ironman Mode without losing officers?",
+    a: "Run a strict non-lethal meta (Beanbag Shotgun center mass, TRPL pepperball pistol, M32A1 Flash Launcher, and Door Wedges), rotate stressed officers off the active roster to prevent breakdowns and negative traits, and keep manual save backups before high-risk maps like Greased Palms and Carriers of the Vine.",
+  },
 ];
 
 export default function SRankGuidePage() {
@@ -158,6 +166,92 @@ export default function SRankGuidePage() {
                   </li>
                 ))}
               </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* S-Rank Cosmetics & Unlocks */}
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold" style={{ color: "var(--ap-text)" }}>
+          S-Rank Cosmetics &amp; Unlocks (Tattoos &amp; Watches)
+        </h2>
+        <p className="max-w-3xl text-sm leading-relaxed" style={{ color: "var(--ap-muted)" }}>
+          Earning an S-Rank is more than a leaderboard badge—each flawless clear unlocks permanent customization items for your SWAT officer, plus completion achievements tied to clearing full mission categories at S-Rank.
+        </p>
+        <div className="grid gap-3 md:grid-cols-2">
+          {[
+            {
+              title: "Signature S-Rank Tattoos",
+              body: "Flawless mission clears unlock unique sleeve and arm tattoos—including Duality, Carrier, and Fan Service—so you can display your toughest S-Rank completions directly on your operator.",
+            },
+            {
+              title: "Watches, Bracelets & Ending Unlocks",
+              body: "Specific S-Rank and ending routes award wristwear cosmetics such as the Flair Nite Watch on the A New America S-Rank good ending, while alternative or secret endings unlock distinct cosmetics like the Devil tattoo and broken handcuffs.",
+            },
+            {
+              title: "Category Completion Achievements",
+              body: "Clearing every mission in the base campaign or a full DLC bracket with S-Rank contributes toward prestige completion achievements and reinforces mastery of every map's hidden soft objectives.",
+            },
+            {
+              title: "Track Your Unlocks Per Map",
+              body: "Pair your cosmetic grind with the S-Rank Checklist to ensure no hidden soft objective or secondary weapon slips through on multi-floor layouts before extracting.",
+            },
+          ].map((item) => (
+            <div
+              key={item.title}
+              className="space-y-1.5 rounded-xl border p-4"
+              style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}
+            >
+              <h3 className="text-sm font-semibold" style={{ color: "var(--ap-text)" }}>{item.title}</h3>
+              <p className="text-xs leading-relaxed" style={{ color: "var(--ap-muted)" }}>{item.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Ironman Mode Survival & S-Rank Tips */}
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold" style={{ color: "var(--ap-text)" }}>
+          Ironman Mode Survival &amp; S-Rank Tips
+        </h2>
+        <p className="max-w-3xl text-sm leading-relaxed" style={{ color: "var(--ap-muted)" }}>
+          Ironman Mode turns Commander Mode into a single-life campaign where mistakes carry permanent consequences. Combine strict less-lethal discipline with careful roster management to reach the prestigious watch rewards intact.
+        </p>
+        <div className="grid gap-3 md:grid-cols-2">
+          {[
+            {
+              title: "Permadeath & Save-Wipe Stakes",
+              body: "In Ironman Mode, AI officers who die are permanently gone, and dying yourself wipes the entire campaign save—so every breach must prioritize survival over speed.",
+            },
+            {
+              title: "Prestigious Ironman Watch Rewards",
+              body: "Completing the campaign under Ironman rules unlocks the coveted Fallen Officers Watch and Ruined Watch cosmetics—widely regarded as Ready or Not's toughest proof of mastery.",
+            },
+            {
+              title: "Strict Non-Lethal Meta",
+              body: "Anchor your loadout with the Beanbag Shotgun (torso shots only), TRPL pepperball sidearm, M32A1 Flash Launcher, and Door Wedges to seal flanks before entering open sightlines.",
+            },
+            {
+              title: "Officer Stress Rotation",
+              body: "Monitor squad morale after every mission and rotate stressed or anxious officers into therapy early. Preventing mental breakdowns avoids losing key passive traits mid-campaign.",
+            },
+            {
+              title: "Manual Save-Backup Awareness",
+              body: "Before launching notorious campaign killers like Greased Palms or Carriers of the Vine, many players keep aware of their local save directory so a freak crash or AI glitch does not erase hours of progress.",
+            },
+            {
+              title: "Trait-First Squad Building",
+              body: "Build a reliable defensive core using Armorer, Pacifier, Negotiator, and Intimidator from the Officer Traits guide so suspects surrender faster with fewer returned shots.",
+            },
+          ].map((tip) => (
+            <div
+              key={tip.title}
+              className="space-y-1.5 rounded-xl border p-4"
+              style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}
+            >
+              <h3 className="text-sm font-semibold" style={{ color: "var(--ap-gold)" }}>{tip.title}</h3>
+              <p className="text-xs leading-relaxed" style={{ color: "var(--ap-muted)" }}>{tip.body}</p>
             </div>
           ))}
         </div>
