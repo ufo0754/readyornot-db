@@ -119,6 +119,50 @@ export default function SoftObjectivesPage() {
         </div>
       </section>
 
+      {/* The Fifth Gate DLC (v1.6) Spawn Breakdown */}
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold" style={{ color: "var(--ap-text)" }}>
+          The Fifth Gate DLC (v1.6) — Random Spawn Quick Reference
+        </h2>
+        <p className="text-xs leading-relaxed" style={{ color: "var(--ap-muted)" }}>
+          Community-verified spawn points for the three missions added in RoN v1.6 (Dec 3, 2026). Hold your tablet/multi-tool button during sweeps to confirm every &ldquo;Report to TOC&rdquo; prompt clears before extracting.
+        </p>
+        <div className="overflow-x-auto rounded-2xl border" style={{ borderColor: "var(--ap-border)" }}>
+          <table className="w-full min-w-[540px] border-collapse text-left text-xs">
+            <thead>
+              <tr style={{ backgroundColor: "var(--ap-surface)", color: "var(--ap-muted)" }}>
+                <th className="border-b px-3 py-2.5 font-semibold" style={{ borderColor: "var(--ap-border)" }}>Mission</th>
+                <th className="border-b px-3 py-2.5 font-semibold" style={{ borderColor: "var(--ap-border)" }}>Count</th>
+                <th className="border-b px-3 py-2.5 font-semibold" style={{ borderColor: "var(--ap-border)" }}>Where to Check (Including Random Spawns)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b" style={{ borderColor: "var(--ap-border)" }}>
+                <td className="px-3 py-2.5 font-semibold" style={{ color: "var(--ap-text)" }}>Overdrive</td>
+                <td className="px-3 py-2.5 font-mono font-semibold" style={{ color: "var(--ap-gold)" }}>3</td>
+                <td className="px-3 py-2.5" style={{ color: "var(--ap-muted)" }}>
+                  <strong style={{ color: "var(--ap-text)" }}>Illegal Weapons:</strong> garage locker or 2F red-X locker. <strong style={{ color: "var(--ap-text)" }}>Dead Body:</strong> stage or garage. <strong style={{ color: "var(--ap-text)" }}>Chapter President:</strong> biker with long beard, bandana &amp; sunglasses—take alive for S-Rank.
+                </td>
+              </tr>
+              <tr className="border-b" style={{ borderColor: "var(--ap-border)" }}>
+                <td className="px-3 py-2.5 font-semibold" style={{ color: "var(--ap-text)" }}>No Reservations</td>
+                <td className="px-3 py-2.5 font-mono font-semibold" style={{ color: "var(--ap-gold)" }}>1</td>
+                <td className="px-3 py-2.5" style={{ color: "var(--ap-muted)" }}>
+                  <strong style={{ color: "var(--ap-text)" }}>Weapons:</strong> basement security room near the stairs (often marked with a red X).
+                </td>
+              </tr>
+              <tr>
+                <td className="px-3 py-2.5 font-semibold" style={{ color: "var(--ap-text)" }}>Exodus</td>
+                <td className="px-3 py-2.5 font-mono font-semibold" style={{ color: "var(--ap-gold)" }}>2</td>
+                <td className="px-3 py-2.5" style={{ color: "var(--ap-muted)" }}>
+                  <strong style={{ color: "var(--ap-text)" }}>Shipping Manifest:</strong> ground depot, 2F admin room, or crates near 2F office. <strong style={{ color: "var(--ap-text)" }}>Hidden Cache:</strong> locate and report <strong>both</strong> caches inside the 2F office.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <GuideContext path="/soft-objectives" />
       <GuideFaq items={SOFT_OBJ_FAQS} />
     </div>

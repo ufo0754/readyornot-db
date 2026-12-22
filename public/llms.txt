@@ -13,6 +13,7 @@
 - [Non-Lethal Weapons & Tactical Gear](https://www.readyornotdb.com/weapons-gear): Head-to-head comparison of the Beanbag Shotgun, VPL-25 Pepperball Rifle, M32A1 Flash Launcher, Heavy Ceramic armor, Gas Masks, Door Wedges, and Optiwand.
 - [Mods, Co-op Fixes & FPS Optimization](https://www.readyornotdb.com/mods-fixes): Essential Nexus Mods, DX11 vs DX12 stutter fixes, Unreal Engine shader cache resets, and multiplayer lobby troubleshooting.
 - [Console Crossplay & 2026 Updates](https://www.readyornotdb.com/crossplay-console-updates): PS5 & Xbox Series X|S EOS crossplay setup, PC mod lockout fixes, Los Sueños Stories gear (TRPL pepperball pistol, M32A1, 590M, MK-V), v1.6 'The Fifth Gate' (v1.6.1), and Warrants: A Ready or Not Story.
+- [Warrants: A Ready or Not Story (2027 Spin-Off)](https://www.readyornotdb.com/warrants-spinoff): Official Dec 11, 2026 announcement summary for the standalone single-player spin-off set in Los Sueños (PC, 2027).
 
 ## Sources and corrections
 

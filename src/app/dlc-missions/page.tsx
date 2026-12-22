@@ -51,6 +51,10 @@ export default function DlcMissionsPage() {
           <Link href="/soft-objectives" className="underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
             Soft Objectives Master Table
           </Link>
+          . Following the 2027 spin-off reveal? Read our{" "}
+          <Link href="/warrants-spinoff" className="underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
+            Warrants: A Ready or Not Story Guide
+          </Link>
           .
         </p>
       </section>

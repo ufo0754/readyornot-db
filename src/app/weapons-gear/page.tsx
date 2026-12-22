@@ -109,7 +109,7 @@ export default function WeaponsGearPage() {
           </table>
         </div>
         <p className="text-xs leading-relaxed" style={{ color: "var(--ap-muted)" }}>
-          Looking for the newer <strong>Los Sueños Stories</strong> arsenal? Alongside the <strong>TRPL Pepperball Pistol</strong> and <strong>M32A1</strong> rotary launcher above, the free update also added the magazine-fed <strong>590M</strong> shotgun and <strong>MK-V .50 AE</strong> sidearm for lethal clears—see the full breakdown on our{" "}
+          Looking for the newer <strong>Los Sueños Stories</strong> arsenal? Alongside the <strong>TRPL Pepperball Pistol</strong> and <strong>M32A1</strong> rotary launcher above, the free update also added the magazine-fed <strong>590M</strong> shotgun and <strong>MK-V .50 AE</strong> sidearm for lethal clears. In <strong>RoN v1.6 &ldquo;The Fifth Gate&rdquo;</strong> (Dec 3, 2026), VOID added the <strong>Vector-45</strong>, <strong>Genesis Arms G-12</strong> shotguns, and tactical flashbang shotguns—though the Beanbag Shotgun and M32A1 Flash Launcher remain the safest non-lethal staples for S-Rank runs. See the full breakdown on our{" "}
           <Link href="/crossplay-console-updates" className="underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
             Console Crossplay &amp; 2026 Updates Guide
           </Link>

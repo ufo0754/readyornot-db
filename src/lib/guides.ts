@@ -1,4 +1,4 @@
-export const reviewedOn = "2026-12-21";
+export const reviewedOn = "2026-12-22";
 
 export const guides = {
   "/": {
@@ -93,6 +93,18 @@ export const guides = {
       [
         "RoN v1.6 'The Fifth Gate' / v1.6.1 (Dec 3, 2026)",
         "https://store.steampowered.com/news/app/1144200/view/717922801603839713",
+      ],
+      ["Steam Store (App 1144200)", "https://store.steampowered.com/app/1144200/"],
+    ],
+  },
+  "/warrants-spinoff": {
+    label: "Warrants spin-off (2027)",
+    answer:
+      "Warrants: A Ready or Not Story (revealed Dec 11, 2026) is the first standalone single-player spin-off in the Ready or Not franchise, set in Los Sueños and planned for PC in 2027.",
+    sources: [
+      [
+        "Warrants: A Ready or Not Story (Dec 11, 2026)",
+        "https://store.steampowered.com/news/app/1144200/view/671762173709516944",
       ],
       ["Steam Store (App 1144200)", "https://store.steampowered.com/app/1144200/"],
     ],
