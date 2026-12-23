@@ -7,7 +7,7 @@ export const SITE_CONFIG = {
     "Track S-Rank progress and hidden soft objectives across all 32 official Ready or Not missions (18 Base Game + 4 Paid DLCs: Home Invasion, Dark Waters, Boiling Point, The Fifth Gate + 2 Free Los Sueños Stories), build non-lethal SWAT squad loadouts, and compare all 12 Commander Mode officer traits.",
   email: "hello@readyornotdb.com",
   themeKey: "ron_theme",
-  clarityProjectId: process.env.NEXT_PUBLIC_CLARITY_ID ?? "",
+  clarityProjectId: process.env.NEXT_PUBLIC_CLARITY_ID || "zxmg5127p8",
   sameAs: (process.env.NEXT_PUBLIC_SAME_AS ?? "")
     .split(",")
     .map((u) => u.trim())

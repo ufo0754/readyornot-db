@@ -1,5 +1,7 @@
 "use client";
 
+import { trackGoal } from "./AnalyticsEvents";
+
 import { useEffect, useMemo, useState } from "react";
 import { CheckCircle2, Circle, RotateCcw, Search, ShieldCheck, Target } from "lucide-react";
 import { MISSIONS, type CampaignPack, type DifficultyTier } from "@/lib/ron-data";
@@ -53,6 +55,7 @@ export function MissionChecklistClient() {
   }, [sRankIds, softObjKeys, hydrated]);
 
   const toggleMission = (id: string) => {
+    if (!sRankIds.includes(id)) trackGoal("mission_s_ranked");
     setSRankIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   };
 
@@ -128,7 +131,7 @@ export function MissionChecklistClient() {
         </div>
         <button
           type="button"
-          onClick={resetAll} disabled={!completedCount && !softObjCompleted}
+          data-skip-track onClick={resetAll} disabled={!completedCount && !softObjCompleted}
           className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition hover:opacity-80"
           style={{
             borderColor: "var(--ap-border)",
@@ -156,12 +159,12 @@ export function MissionChecklistClient() {
         <label className="mission-search">
           <Search size={17} aria-hidden="true" />
           <input type="search" aria-label="Search missions, locations or objectives"
-            placeholder="Search mission or objective" value={query} onChange={e => setQuery(e.target.value)} />
+            placeholder="Search mission or objective" value={query} data-track="mission_search" onChange={e => setQuery(e.target.value)} />
         </label>
-        <select aria-label="Campaign or objective filter" value={filter} onChange={e => setFilter(e.target.value as FilterKey)}>
+        <select aria-label="Campaign or objective filter" value={filter} data-track="campaign_filter" onChange={e => setFilter(e.target.value as FilterKey)}>
           {filterButtons.map(btn => <option key={btn.key} value={btn.key}>{btn.key === "all" ? "All missions" : btn.label}</option>)}
         </select>
-        <select aria-label="Progress filter" value={status} onChange={e => setStatus(e.target.value)}>
+        <select aria-label="Progress filter" value={status} data-track="status_filter" onChange={e => setStatus(e.target.value)}>
           <option value="all">All progress</option>
           <option value="open">Needs S-rank</option>
           <option value="done">S-ranked</option>
@@ -170,7 +173,7 @@ export function MissionChecklistClient() {
       </div>
       <div className="flex items-center justify-between text-xs" style={{ color: "var(--ap-muted)" }}>
         <span aria-live="polite">{filtered.length} of {totalMissions} missions</span>
-        <button className="clear-filters" onClick={() => { setFilter("all"); setQuery(""); setStatus("all"); }}
+        <button className="clear-filters" data-track="clear_filters" onClick={() => { setFilter("all"); setQuery(""); setStatus("all"); }}
           disabled={!query && filter === "all" && status === "all"}>Clear filters</button>
       </div>
       <div className="mission-list">
@@ -180,7 +183,7 @@ export function MissionChecklistClient() {
           return (
             <article key={m.id} className="mission-row">
               <button className="rank-check" aria-label={`S-rank: ${m.name}`} aria-pressed={done}
-                onClick={() => toggleMission(m.id)} title="Toggle S-rank">
+                data-track="rank_toggle" onClick={() => toggleMission(m.id)} title="Toggle S-rank">
                 {done ? <CheckCircle2 /> : <Circle />}
               </button>
               <details>
@@ -198,7 +201,7 @@ export function MissionChecklistClient() {
                     const key = m.id + ":" + i;
                     return (
                       <label key={key}>
-                        <input type="checkbox" checked={softObjKeys.includes(key)} onChange={() => toggleSoftObj(key)} />
+                        <input type="checkbox" checked={softObjKeys.includes(key)} data-track="soft_objective" onChange={() => toggleSoftObj(key)} />
                         <span>{obj}</span>
                       </label>
                     );
